@@ -1,0 +1,22 @@
+#%Module1.0
+##
+## JupyterLab 4.6.7 Modulefile
+##
+
+proc ModulesHelp { } {
+    puts stderr "\t Loads JupyterLab 4.6.7"
+    puts stderr "\t Includes `jupyterlmod` for integration with Environment Modules."
+}
+
+module-whatis "Name: JupyterLab"
+module-whatis "Version: 4.6.7"
+module-whatis "Category: tool"
+module-whatis "Description: Web-based interactive development environment for notebooks, code, and data."
+
+set prefix /mnt/modules/software/tools/jupyter/4.6.7
+
+# Prevent loading multiple jupyter versions at once
+conflict tools/jupyter
+
+# Expose only jupyter entrypoints so system/user python3 stays untouched
+prepend-path PATH $prefix/bin
