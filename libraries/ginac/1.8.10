@@ -1,0 +1,40 @@
+#%Module1.0
+##
+## GiNaC 1.8.10 Modulefile
+##
+
+proc ModulesHelp { } {
+    puts stderr "\tSets up GiNaC (Symbolic Computation in C++) version 1.8.10"
+}
+
+module-whatis "Sets up GiNaC 1.8.10"
+
+set appname ginac
+set version 1.8.10
+set prefix "/mnt/modules/software/libraries/$appname/$version"
+
+conflict libraries/$appname
+prereq libraries/cln
+
+# Add command-line tools to PATH
+prepend-path PATH $prefix/bin
+
+# Update include paths
+prepend-path CPATH $prefix/include
+prepend-path CPLUS_INCLUDE_PATH $prefix/include
+
+# Update library linker paths
+prepend-path LIBRARY_PATH $prefix/lib
+prepend-path LD_LIBRARY_PATH $prefix/lib
+
+# Update pkg-config path
+prepend-path PKG_CONFIG_PATH $prefix/lib/pkgconfig
+
+# Update manual and info paths
+prepend-path MANPATH $prefix/share/man
+prepend-path INFOPATH $prefix/share/info
+
+# Set convenience variables
+setenv GINAC_ROOT $prefix
+setenv GINAC_INC $prefix/include
+setenv GINAC_LIB $prefix/lib

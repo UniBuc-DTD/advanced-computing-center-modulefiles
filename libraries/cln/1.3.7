@@ -1,0 +1,39 @@
+#%Module1.0
+##
+## CLN 1.3.7 Modulefile
+##
+
+proc ModulesHelp { } {
+    puts stderr "\tSets up Class Library for Numbers (CLN) version 1.3.7"
+}
+
+module-whatis "Sets up CLN 1.3.7"
+
+set appname cln
+set version 1.3.7
+set prefix "/mnt/modules/software/libraries/$appname/$version"
+
+conflict libraries/$appname
+
+# Add command-line tools to PATH
+prepend-path PATH $prefix/bin
+
+# Update include paths
+prepend-path CPATH $prefix/include
+prepend-path CPLUS_INCLUDE_PATH $prefix/include
+
+# Update library linker paths
+prepend-path LIBRARY_PATH $prefix/lib
+prepend-path LD_LIBRARY_PATH $prefix/lib
+
+# Update pkg-config path
+prepend-path PKG_CONFIG_PATH $prefix/lib/pkgconfig
+
+# Update manual and info paths
+prepend-path MANPATH $prefix/share/man
+prepend-path INFOPATH $prefix/share/info
+
+# Set convenience variables
+setenv CLN_ROOT $prefix
+setenv CLN_INC $prefix/include
+setenv CLN_LIB $prefix/lib
