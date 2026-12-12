@@ -1,0 +1,36 @@
+#%Module1.0
+##
+## LAPACK 3.12.1 Modulefile
+##
+
+proc ModulesHelp { } {
+    puts stderr "\tSets up Reference LAPACK / LAPACKE 3.12.1 (linked against BLIS 2.1)"
+}
+
+module-whatis "Sets up Reference LAPACK / LAPACKE 3.12.1 (BLIS 2.1 backend)"
+
+set appname lapack
+set version 3.12.1
+set prefix "/mnt/modules/software/libraries/$appname/$version"
+
+conflict libraries/$appname
+
+# Linked against BLIS 2.1 for optimized BLAS
+prereq libraries/blas/blis/2.1
+
+prepend-path LIBRARY_PATH $prefix/lib
+prepend-path LD_LIBRARY_PATH $prefix/lib
+
+# Update Include Path (for compiling with lapack.h / lapacke.h)
+prepend-path CPATH $prefix/include
+prepend-path C_INCLUDE_PATH $prefix/include
+prepend-path CPLUS_INCLUDE_PATH $prefix/include
+
+# Update PkgConfig and CMake paths
+prepend-path PKG_CONFIG_PATH $prefix/lib/pkgconfig
+prepend-path CMAKE_PREFIX_PATH $prefix
+
+# Set convenience variables
+setenv LAPACK_ROOT $prefix
+setenv LAPACK_LIB $prefix/lib
+setenv LAPACK_INC $prefix/include
