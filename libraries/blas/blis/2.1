@@ -1,0 +1,42 @@
+#%Module1.0
+##
+## BLIS 2.1 Modulefile
+##
+
+proc ModulesHelp { } {
+    puts stderr "\tSets up BLIS 2.1 (Multithreaded OpenMP/pthreads, x86_64 Dynamic Dispatch, BLAS/CBLAS)"
+}
+
+module-whatis "Sets up BLIS 2.1"
+
+set appname blis
+set version 2.1
+set prefix "/mnt/modules/software/libraries/blas/$appname/$version"
+
+conflict libraries/blas
+conflict intel/mkl
+
+prepend-path LIBRARY_PATH $prefix/lib
+
+# This is to allow programs to find libblis.so at runtime
+prepend-path LD_LIBRARY_PATH $prefix/lib
+
+# Update Include Path (for compiling)
+prepend-path CPATH $prefix/include
+prepend-path C_INCLUDE_PATH $prefix/include
+prepend-path CPLUS_INCLUDE_PATH $prefix/include
+
+# Update PkgConfig and CMake paths (for build systems like CMake/Meson)
+prepend-path PKG_CONFIG_PATH $prefix/share/pkgconfig
+prepend-path CMAKE_PREFIX_PATH $prefix
+
+# Set convenience variables
+setenv BLIS_ROOT $prefix
+setenv BLIS_LIB $prefix/lib
+setenv BLIS_INC $prefix/include
+
+## Optimization hints
+# Force BLIS to use the number of threads allocated by Slurm (if applicable)
+if { [ info exists env(SLURM_CPUS_PER_TASK) ] } {
+    setenv BLIS_NUM_THREADS $env(SLURM_CPUS_PER_TASK)
+}
