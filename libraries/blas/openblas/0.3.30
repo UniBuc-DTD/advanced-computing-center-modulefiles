@@ -4,7 +4,7 @@
 ##
 
 proc ModulesHelp { } {
-    puts stderr "\tSets up OpenBLAS 0.3.30 (Multithreaded, Dynamic Arch)"
+    puts stderr "\tSets up OpenBLAS 0.3.30 (multithreaded, dynamic arch)"
 }
 
 module-whatis "Sets up OpenBLAS 0.3.30"
@@ -25,8 +25,9 @@ prepend-path LD_LIBRARY_PATH $prefix/lib
 prepend-path CPATH $prefix/include
 prepend-path C_INCLUDE_PATH $prefix/include
 
-# Update PkgConfig (for build systems like CMake/Meson)
+# Update PkgConfig and CMake paths (for build systems like CMake/Meson)
 prepend-path PKG_CONFIG_PATH $prefix/lib/pkgconfig
+prepend-path CMAKE_PREFIX_PATH $prefix
 
 # Set convenience variables
 setenv OPENBLAS_ROOT $prefix
