@@ -1,0 +1,40 @@
+#%Module1.0
+##
+## OpenMPI 5.0.11 Modulefile
+##
+
+proc ModulesHelp { } {
+    puts stderr "\tLoads OpenMPI 5.0.11 with UCX (InfiniBand) and optional CUDA Support"
+    puts stderr "\tCompiled with GCC (AVX/AVX2)."
+}
+
+module-whatis "Name: OpenMPI"
+module-whatis "Version: 5.0.11"
+module-whatis "Description: Open Source High Performance MPI"
+
+# Define paths
+set base /mnt/modules/software/mpi/openmpi/5.0.11
+set ucx_base /mnt/modules/software/libraries/ucx/1.23.0
+
+# Prevent loading multiple MPI implementations at once
+conflict mpi
+
+# Set environment variables
+setenv MPI_HOME $base
+setenv OMPI_DIR $base
+
+setenv OMPI_MCA_pml ucx
+setenv OMPI_MCA_btl ^vader,tcp,openib
+
+# Prepend to Paths
+prepend-path PATH $base/bin
+prepend-path LD_LIBRARY_PATH $base/lib
+prepend-path MANPATH $base/share/man
+prepend-path PKG_CONFIG_PATH $base/lib/pkgconfig
+
+# C/C++ include paths
+prepend-path C_INCLUDE_PATH $base/include
+prepend-path CPLUS_INCLUDE_PATH $base/include
+
+# Add UCX libs to path so OpenMPI can find the transport layer
+prepend-path LD_LIBRARY_PATH $ucx_base/lib

@@ -1,0 +1,34 @@
+#%Module1.0
+##
+## hwloc 2.16.0 Modulefile
+##
+
+proc ModulesHelp { } {
+    puts stderr "\tSets up hwloc 2.16.0"
+}
+
+module-whatis "Sets up hwloc 2.16.0"
+
+set appname hwloc
+set version 2.16.0
+set prefix "/mnt/modules/software/libraries/$appname/$version"
+
+conflict libraries/$appname
+
+prepend-path PATH $prefix/bin
+
+# Update include path (for compiling)
+prepend-path CPATH $prefix/include
+prepend-path C_INCLUDE_PATH $prefix/include
+
+# Update library path (for linking)
+prepend-path LIBRARY_PATH $prefix/lib
+prepend-path LD_LIBRARY_PATH $prefix/lib
+
+# Update pkg-config path (for build systems like CMake/Meson)
+prepend-path PKG_CONFIG_PATH $prefix/lib/pkgconfig
+
+# Set convenience variables
+setenv HWLOC_ROOT $prefix
+setenv HWLOC_INC $prefix/include
+setenv HWLOC_LIB $prefix/lib
