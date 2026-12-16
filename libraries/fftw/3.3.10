@@ -7,7 +7,7 @@ proc ModulesHelp { } {
     puts stderr "\tSets up Fastest Fourier Transform in the West (FFTW) 3.3.10"
 }
 
-module-whatis "Sets up Fastest Fourier Transform in the West (FFTW) $version"
+module-whatis "Sets up Fastest Fourier Transform in the West (FFTW)"
 
 set appname fftw
 set version 3.3.10
@@ -21,7 +21,7 @@ prepend-path C_INCLUDE_PATH $prefix/include
 prepend-path LIBRARY_PATH $prefix/lib
 prepend-path LD_LIBRARY_PATH $prefix/lib
 
-prepend-path MANPATH $base/share/man
+prepend-path MANPATH $prefix/share/man
 prepend-path PKG_CONFIG_PATH $prefix/lib/pkgconfig
 
 setenv FFTW_ROOT $prefix

@@ -1,0 +1,34 @@
+#%Module1.0
+##
+## LibXC 7.2.1 Modulefile
+##
+
+proc ModulesHelp { } {
+    puts stderr "\tSets up LibXC version 7.2.1 (C and Fortran 2003 interfaces)"
+}
+
+module-whatis "LibXC: library of exchange-correlation functionals for DFT"
+
+set appname libxc
+set version 7.2.1
+set prefix "/mnt/modules/software/libraries/$appname/$version"
+
+conflict libraries/$appname
+
+# Binaries path
+prepend-path PATH $prefix/bin
+
+# Library path
+prepend-path LIBRARY_PATH $prefix/lib
+# Runtime library path
+prepend-path LD_LIBRARY_PATH $prefix/lib
+
+# Include files and Fortran module path
+prepend-path CPATH $prefix/include
+prepend-path FPATH $prefix/include
+
+# CMake path
+prepend-path CMAKE_PREFIX_PATH $prefix
+
+# `pkg-config` files
+prepend-path PKG_CONFIG_PATH $prefix/lib/pkgconfig

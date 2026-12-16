@@ -1,0 +1,48 @@
+#%Module1.0
+##
+## SIESTA 5.4.2 (CPU) Modulefile
+##
+
+proc ModulesHelp { } {
+    puts stderr "\tSets up SIESTA 5.4.2 (CPU build: MPI, OpenMP, MKL, ScaLAPACK, ELPA, ELSI/PEXSI, LibXC, parallel NetCDF-4, DFT-D3, Flook, Wannier90)"
+}
+
+module-whatis "Name: SIESTA"
+module-whatis "Version: 5.4.2"
+module-whatis "Category: DFT, computational materials science"
+module-whatis "Description: First-principles materials simulation code using DFT (CPU build)."
+
+set appname siesta
+set version 5.4.2
+set prefix "/mnt/modules/software/tools/$appname/$version"
+
+# Prevent loading multiple SIESTA versions at once
+conflict tools/$appname
+
+# Runtime and toolchain prerequisites
+prereq tools/gcc/16.1.0
+prereq mpi/openmpi/5.0.11
+prereq intel/mkl/2026.2
+prereq libraries/scalapack/2.2.3
+prereq libraries/hdf5/2.1.1
+prereq libraries/netcdf-c/4.10.1
+prereq libraries/netcdf-fortran/4.6.4
+prereq libraries/libxc/7.2.1
+prereq libraries/fftw/3.3.10
+prereq libraries/elpa/2026.02.002
+
+# Binaries path
+prepend-path PATH $prefix/bin
+
+# Library paths
+prepend-path LIBRARY_PATH $prefix/lib
+prepend-path LD_LIBRARY_PATH $prefix/lib
+
+# Include files
+prepend-path CPATH $prefix/include
+
+# CMake and pkg-config paths
+prepend-path CMAKE_PREFIX_PATH $prefix
+prepend-path PKG_CONFIG_PATH $prefix/lib/pkgconfig
+
+setenv SIESTA_ROOT $prefix

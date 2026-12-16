@@ -14,6 +14,8 @@ set version 4.10.1
 set prefix "/mnt/modules/software/libraries/$appname/$version"
 
 conflict libraries/$appname
+prereq mpi/openmpi/5.0.11
+prereq libraries/hdf5/2.1.1
 
 # Binaries path
 prepend-path PATH $prefix/bin

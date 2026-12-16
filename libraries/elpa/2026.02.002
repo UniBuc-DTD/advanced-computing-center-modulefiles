@@ -1,0 +1,40 @@
+#%Module1.0
+##
+## ELPA 2026.02.002 (CPU) Modulefile
+##
+
+proc ModulesHelp { } {
+    puts stderr "\tSets up ELPA 2026.02.002 (CPU, OpenMP, AVX/AVX2)"
+}
+
+module-whatis "ELPA: Eigenvalue SoLvers for Petaflop-Applications (CPU, OpenMP)"
+
+set appname elpa
+set version 2026.02.002
+set prefix "/mnt/modules/software/libraries/$appname/$version"
+
+conflict libraries/$appname
+prereq mpi/openmpi/5.0.11
+prereq intel/mkl/2026.2
+prereq libraries/scalapack/2.2.3
+
+# Binaries path
+prepend-path PATH $prefix/bin
+
+# Library path
+prepend-path LIBRARY_PATH $prefix/lib
+# Runtime library path
+prepend-path LD_LIBRARY_PATH $prefix/lib
+
+# Include files and Fortran module path
+prepend-path CPATH $prefix/include/elpa_openmp-$version
+prepend-path CPATH $prefix/include/elpa_openmp-$version/modules
+
+# Manual files
+prepend-path MANPATH $prefix/share/man
+
+# CMake and pkg-config paths
+prepend-path CMAKE_PREFIX_PATH $prefix
+prepend-path PKG_CONFIG_PATH $prefix/lib/pkgconfig
+
+setenv ELPA_ROOT $prefix
